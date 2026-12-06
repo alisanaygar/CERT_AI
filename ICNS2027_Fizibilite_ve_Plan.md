@@ -18,10 +18,7 @@ Hazirlanma tarihi: 2026-12-06
 - **Planlar:** PSAC (Plan for Software Aspects of Certification), SDP (Software Development Plan), SVP (Software Verification Plan), SCMP (Software Configuration Management Plan), SQAP (Software Quality Assurance Plan)
 - **Standartlar:** SRStd (Software Requirements Standard), SDStd (Software Design Standard), SCStd (Software Coding Standard)
 
-Bu insan yazimi SOI 1 seti tum kollarda ayni tutulan sabit girdidir (kontrol degiskeni); AI'in etkisi surecin geri kalaninda (gereksinim, tasarim/model, kod, dogrulama, izlenebilirlik) olculur. Bunun yaninda iki alt calisma yurutulur:
-
-1. **Planlama alt calismasi (R1, Bolum 5.2.1):** AI ayni sekiz belgeyi sistem girdilerinden yazar; taslaklarin inceleme eforu ayri olculur. AI'in yazdigi belgeler ana deneye girdi olarak verilmez.
-2. **Belge kalitesi alt calismasi (Bolum 5.2.2):** SOI 1 belgelerinin kalitesinin AI ciktilarini nasil etkiledigi, ayni AI rolleri farkli kalitedeki girdi setleriyle calistirilarak olculur.
+Bu insan yazimi SOI 1 seti tum kollarda ayni tutulan sabit girdidir (kontrol degiskeni); AI'in etkisi surecin geri kalaninda (gereksinim, tasarim/model, kod, dogrulama, izlenebilirlik) olculur. Ayrica AI ayni sekiz belgeyi sistem girdilerinden yazar ve bu taslaklarin inceleme eforu **ayri bir planlama alt calismasinda** olculur (R1, Bolum 5.2.1). AI'in yazdigi belgeler ana deneye girdi olarak verilmez.
 
 **Ikinci paper:** Kurumdaki model-based olmayan mevcut (legacy) safety-critical kodun AI destegiyle MBD'ye cevrilmesi ayri bir calismanin konusudur (Bolum 8.5). Bu paper'da yalnizca Future Work olarak anilir.
 
@@ -110,7 +107,6 @@ Daha guclu cerceve: **"AI, MBD'ye gecisin onundeki engeli dusuruyor mu?"** MBD'n
 - **RQ3 (dogrulama vergisi):** AI ciktisini DO-178C hedeflerine uygun kabul edilebilir hale getirmek icin gereken insan dogrulama eforu nedir? Net kazanc pozitif mi?
 - **RQ4 (MBD vs AI):** El ile kod + AI yolu, yeterlilikli kod ureteci kullanan MBD yoluna kiyasla nerede durur? AI uretimli bir modeli incelemek, AI uretimli kodu incelemekten ucuz mu? AI, MBD'ye giris engelini (model uretim eforu) dusuruyor mu?
 - **RQ5 (planlama alt calismasi):** AI'a yazdirilan SOI 1 belgelerini (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) kabul edilebilir hale getirmek icin gereken inceleme eforu ve bulgu profili nedir?
-- **RQ6 (belge kalitesinin etkisi):** SOI 1 belgelerinin kalitesi, AI'in surecin geri kalanindaki ciktilarinin (gereksinim, kod/model, test, izlenebilirlik) kalitesini ve dogrulama vergisini nasil etkiler? Hangi belge en buyuk etkiye sahiptir?
 
 Hipotezler:
 - H1: AI, uretim eforunu (yazim) belirgin azaltir; ancak dogrulama vergisi bu kazancin onemli kismini geri alir.
@@ -118,7 +114,6 @@ Hipotezler:
 - H3: MBD+AI kolunda dogrulama vergisi koddan modele kayar; AI uretimli modelin incelemesi (saat/HLR), AI uretimli kodun incelemesinden (saat/HLR) dusuktur.
 - H4: AI, MBD kolunda model uretim eforunu azaltarak MBD'ye giris engelini dusurur.
 - H5: AI'in yazdigi SOI 1 belgelerinin incelemesi, yazim kazancinin onemli kismini geri alir; AI'in bu belgelerde en zayif oldugu alan projeye ozgu kararlardir (DAL gerekcesi, bagimsizlik, sertifikasyon otoritesiyle mutabakat).
-- H6: AI ciktilarinin kalitesi, girdi olarak verilen SOI 1 belgelerinin kalitesiyle artar. En buyuk etki, AI ciktisini dogrudan kisitlayan standartlardan (SRStd, SDStd, SCStd) gelir; planlarin (ozellikle SVP ve SDP) etkisi surec adimlari ve dogrulama ciktilari uzerinde gorulur.
 
 ---
 
@@ -201,46 +196,20 @@ SOI 1 seti, muhendisler tarafindan tasarlanip yazilmis sekiz belgeden olusur:
 | SDStd | Standart | Mimari/tasarim ve model kurallari; R3 (model) icin dogrudan kisit |
 | SCStd | Standart | Kodlama kurallari (MISRA C:2012 uyarlamasi); R3 (kod) icin dogrudan kisit |
 
-SOI 1 seti uc ayri sekilde kullanilir:
+SOI 1 seti iki ayri sekilde kullanilir:
 
 | Katman | Ne yapilir | Ne olculur |
 |---|---|---|
 | Ana deney (SOI 2-4) | Insan yazimi SOI 1 seti tum kollarda ayni sabit girdidir. AI'li kollarda AI'a baglam olarak verilir | Gereksinim, model/kod, dogrulama ve izlenebilirlik sureclerinde AI etkisi (M1-M17, NEK) |
 | Planlama alt calismasi (R1) | AI, ayni sistem girdilerinden (sistem gereksinimleri, DAL, proje bilgileri) sekiz SOI 1 belgesinin tamamini (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) yazar. Bagimsiz inceleyici taslaklari SOI 1 checklist'iyle inceler; taslaklar kabul edilebilir hale gelene kadar duzeltilir | Uretim eforu (prompt dahil), inceleme eforu, inceleme tur sayisi, bulgu sayisi ve turu, mevcut insan belgesinden sapma (eksik/fazla/celisen madde) |
-| Belge kalitesi alt calismasi (Bolum 5.2.2) | Ayni AI rolleri, kalitesi farkli SOI 1 girdi setleriyle calistirilir | Girdi kalitesinin AI cikti kalitesine ve dogrulama vergisine etkisi (M21-M23) |
 
 Kurallar:
 
-- AI'in yazdigi belgeler **ana deneye girdi olarak verilmez.** Verilirse girdi kalitesinin etkisi ile AI'in surec icindeki etkisi birbirine karisir. Bu belgeler yalnizca belge kalitesi alt calismasinda (Bolum 5.2.2) kontrollu bir girdi seviyesi olarak kullanilir.
+- AI'in yazdigi belgeler **ana deneye girdi olarak verilmez.** Verilirse girdi kalitesinin etkisi ile AI'in surec icindeki etkisi birbirine karisir.
 - Inceleme bulgulari belge bazinda raporlanir; boylece AI'in hangi belge turunde (plan vs standart) daha zayif oldugu gorulur.
 - Mevcut sekiz insan belgesinin yazim eforu kurum kayitlarinda varsa baseline olarak kullanilir. Yoksa yalnizca inceleme eforu ve bulgu profili raporlanir; bu bir sinirlama olarak yazilir.
 - Alt calisma, hazirlik doneminde ve ana deneyden bagimsiz yurutulur; 4 gelistiricinin eforunu kullanmaz.
 - Beklenen bulgu: Planlama verisinin kalitesi AI destekli gelistirmenin on kosuludur. DO-178C'nin planlamayi zorunlu tutmasi, AI'in denetlenebilir calismasi icin dogal bir zemin olusturur.
-
-### 5.2.2 Belge kalitesi alt calismasi: SOI 1 kalitesi AI'i nasil etkiler?
-
-Amac: SOI 1 belgelerinin kalitesinin, AI'in surecin geri kalanindaki ciktilarini nasil etkiledigini olcmek (RQ6, H6). Ana deneyde girdi sabit oldugu icin bu soru ayri ve kontrollu bir duzenle cevaplanir.
-
-**Girdi seviyeleri:**
-
-| Seviye | AI'a verilen girdi | Kaynak |
-|---|---|---|
-| Q0 | Yalnizca sistem gereksinimleri; SOI 1 belgesi yok | - |
-| Q1 | AI'in yazdigi, incelenmemis SOI 1 taslaklari | Planlama alt calismasi (R1) ilk taslak surumu; incelemeden once konfigurasyon altina alinir |
-| Q2 | Insan yazimi, onayli SOI 1 seti | IVDL (ana deneyle ayni) |
-| Q2-x (opsiyonel) | Q2'den tek bir belge cikarilmis set (ornek: SCStd'siz, SVP'siz) | Belge bazinda etki (ablation) |
-
-**Yurutme:**
-
-- F1 ve F2'den, ana deneyde kullanilan gereksinimlerle ayni olan 20 HLR'lik bir ornek secilir (grup basina 10, karmasiklik dagilimi temsil edilir).
-- R2 (LLR yazimi), R3 (el ile kod ve SCADE modeli), R4 (test vakasi) ve R6 (izlenebilirlik) rolleri, gelistirici mudahalesi olmadan, ana deneyle ayni dondurulmus Claude Code yapilandirmasiyla her seviye icin N=3 kez calistirilir.
-- Calistirmalari metrik sorumlusu betiklerle yurutur; 4 gelistiricinin eforunu kullanmaz.
-- Ciktilar mumkun oldugunca otomatik olculur (statik analiz, kapsam araci, mutasyon testi, altin izlenebilirlik matrisi). Insan degerlendirmesi gereken olcumler (M5, M15, M23) icin bagimsiz inceleyici, girdi seviyesine kor olarak ornekleme ile inceleme yapar.
-- Girdi hatalari (Bolum 5.6) bu ornekte de bulunur; AI'in hatali sistem gereksinimini hangi girdi seviyesinde fark ettigi kaydedilir.
-
-**Belge kalitesinin olculmesi:** Her SOI 1 belgesine (Q1 ve Q2) DO-178C Bolum 11 icerik gereklerine dayanan bir checklist ile kalite skoru verilir (M21): eksik bolum, belirsiz/dogrulanamaz kural, ic celiski, diger belgelerle tutarsizlik. Boylece "kalite" seviye etiketi degil, olculen bir degisken olur ve AI cikti kalitesiyle iliskisi gosterilebilir.
-
-**Beklenen sekil:** Girdi seviyesine (Q0 -> Q1 -> Q2) gore AI cikti kalitesi ve dogrulama vergisi egrisi; belge bazinda ablation ile hangi belgenin en buyuk etkiyi yarattigi. Paper'in tartisma bolumundeki "planlama verisi AI icin on kosuldur" iddiasini veriyle destekleyen bolum budur.
 
 DAL: IVDL bileseninin gercek DAL'i esas alinir. Takvim izin verirse en az bir bilesende MC/DC (DAL A/B) uygulanmasi, paper'in degerini artirir; aksi halde DAL C kapsam kriterleri (statement + decision) kullanilir ve bu sinirlama raporlanir.
 
@@ -271,7 +240,7 @@ R1 yalnizca planlama alt calismasinda (Bolum 5.2.1) kullanilir; ana deneyde AI'l
 
 | Kod | AI rolu | DO-178C sureci | Ciktinin statusu |
 |---|---|---|---|
-| R1 | SOI 1 belge taslagi: PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd (yalnizca alt calismalar) | Planlama (Tablo A-1) | Taslak, bagimsiz incelenir; ana deneye girdi olmaz, belge kalitesi alt calismasinda Q1 girdisi olur |
+| R1 | SOI 1 belge taslagi: PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd (yalnizca alt calisma) | Planlama (Tablo A-1) | Taslak, bagimsiz incelenir; ana deneye girdi olmaz |
 | R2 | HLR/LLR yazimi ve kalite incelemesi (belirsizlik, test edilebilirlik) | Gereksinim (A-2, A-3, A-4) | Taslak + inceleme bulgusu |
 | R3 | Kod veya model uretimi | Kodlama/tasarim (A-2, A-5) | Gelistirme ciktisi, tam dogrulanir |
 | R4 | Gereksinim tabanli test vakasi/proseduru uretimi | Dogrulama (A-6, A-7) | Dogrulama ciktisi, kritik nokta |
@@ -359,14 +328,6 @@ NEK > 0 ise AI net kazanc saglar. Surec bazinda (R1..R6) ayri ayri raporlanir. K
 | M19 Arac yeterlilik etkisi | Her AI rolunun DO-330 kriterine (1/2/3) ve TQL'e gore siniflandirilmasi; yeterlilik gerekmeyen roller orani |
 | M20 SQA bulgu sayisi | Kollar arasinda surec uyumsuzlugu bulgulari (plan disi uygulama vb.) |
 
-### 6.6 Belge kalitesi metrikleri (Bolum 5.2.2)
-
-| Metrik | Tanim |
-|---|---|
-| M21 SOI 1 belge kalite skoru | Her belge icin DO-178C Bolum 11 icerik checklist'ine gore skor: eksik bolum, belirsiz/dogrulanamaz kural, ic celiski, belgeler arasi tutarsizlik |
-| M22 Standart kural uyum orani | AI ciktisinda SRStd/SDStd/SCStd kurallarina uyan madde orani (kod icin statik analiz, gereksinim ve model icin checklist) |
-| M23 Girdi kalitesi duyarliligi | Girdi seviyesi (Q0/Q1/Q2) ve M21 skoruna gore AI cikti kalitesindeki (M5, M6, M9, M11, M12, M15, M22) ve tahmini dogrulama vergisindeki degisim |
-
 ---
 
 ## 7. Metriklerin sisteme ve surece etkileri
@@ -412,7 +373,6 @@ Sonuc: Bugunku cercevede AI'nin kazanci, ancak **dogrulama vergisi uretim kazanc
 | Planlama | Taslak hizlanir, inceleme ayni kalir | Ayni |
 | Gereksinim | Kalite incelemesi hizlanir; halusinasyon riski orta | Ayni |
 | Planlama (alt calisma) | AI sekiz SOI 1 belgesini yazar; inceleme eforu yazim kazancinin bir kismini geri alir | Ayni |
-| Belge kalitesi | Dusuk kaliteli SOI 1 girdisiyle AI ciktisinda standart ihlali ve halusinasyon artar, dogrulama vergisi yukselir | Ayni; SDStd'nin model kurallari model kalitesini belirler |
 | Tasarim/kod | Yazim hizlanir, kod incelemesi hala gerekli | Model uretiminde AI zayif olabilir; kod incelemesi KCG ile kredilendirilir, dogrulama vergisi model incelemesine kayar |
 | Test | En buyuk net kazanc beklenir; kapsam bosluklari kalir | Model seviyesinde test uretimi, benzer kazanc |
 | Izlenebilirlik | Yuksek kazanc, insan onayi sart | Ayni |
@@ -427,12 +387,11 @@ Sonuc: Bugunku cercevede AI'nin kazanci, ancak **dogrulama vergisi uretim kazanc
 |---|---|---|
 | Abstract | 6-15 Aralik 2026 | 250-750 kelimelik abstract, Oxford Abstracts'a gonderim |
 | Hazirlik | 16 Aralik - 1 Ocak | IVDL'den F1/F2 secimi, sistem gereksinimleri, ekilmis hata seti, metrik formlari, AI prompt sablonlari, arac kurulumlari, Claude Code - SCADE Python API koprusu, deneyim anketi. Yilbasi tatili nedeniyle efektif sure kisadir; kopru ilk is olarak kurulur |
-| Planlama alt calismasi (R1) | 16 Aralik - 1 Ocak | AI'a sekiz SOI 1 belgesinin (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) yazdirilmasi, bagimsiz inceleme, efor ve bulgu kaydi (Bolum 5.2.1); belgelere M21 kalite skorunun verilmesi |
+| Planlama alt calismasi (R1) | 16 Aralik - 1 Ocak | AI'a sekiz SOI 1 belgesinin (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) yazdirilmasi, bagimsiz inceleme, efor ve bulgu kaydi (Bolum 5.2.1) |
 | Pilot | 4-6 Ocak (3 is gunu) | Kucuk bir alt fonksiyonla tum kollarin denemesi, HLR/gun hizinin olculmesi, F1/F2 boyutunun kesinlesmesi |
 | Deney periyot 1 | 7-25 Ocak (13 is gunu) | 4 muhendis, F1, 4 kol paralel |
 | Deney periyot 2 | 26 Ocak - 11 Subat (13 is gunu) | 4 muhendis, F2, kollar capraz |
 | Erken yazim | 15 Ocak - 11 Subat | Introduction, Background, Related Work, Method bolumleri deney surerken yazilir |
-| Belge kalitesi alt calismasi | 26 Ocak - 16 Subat | Calistirmalar periyot 2 boyunca metrik sorumlusu tarafindan (otomatik); olcum ve kor ornekleme incelemesi 12-16 Subat (Bolum 5.2.2) |
 | Analiz | 12-18 Subat | Metrik hesaplari, olcek egrisi, tablolar, grafikler |
 | Yazim | 18-25 Subat | Results ve Discussion, ic inceleme |
 | Gonderim | 28 Subat 2027 | Final paper |
@@ -462,7 +421,6 @@ Kapasite notu: Muhendis basina 25 HLR'nin 13 is gununde gereksinimden kapsama ka
 | 4 muhendisin hepsi C ve MBD'de yetkin degil | Orta | Yuksek | Hazirlik doneminde kisa SCADE/C uyum calismasi; deneyim anketini raporla |
 | Ornek kucuk, hakem genelleme sorar | Yuksek | Orta | "Exploratory case study" olarak konumla, gecerlilik tehditleri bolumu yaz |
 | AI model surumu deney sirasinda degisir | Orta | Orta | Sabit surum kimligi kullan, surumu raporla |
-| Belge kalitesi alt calismasi bagimsiz inceleyicinin yukunu artirir | Orta | Orta | Olcumleri otomatik araclarla yap; insan incelemesini ornekleme ile sinirla; Q2-x ablation opsiyonel, zaman kalirsa |
 | Track uyumsuzlugu | Dusuk-Orta | Orta | ICNI/IVDL'in CNS baglami abstract'ta acik |
 
 ### 8.4 Genel degerlendirme
@@ -496,8 +454,8 @@ Ikinci calismanin guclu yani: Legacy kod ile KCG'nin urettigi kod arasinda back-
 3. Related Work (1 s)
 4. AI Role Taxonomy and Certification Mapping (2 s) - R1-R6, Tablo A hedefleri, DO-330 siniflandirmasi (katki 1)
 5. Metric Framework (2 s) - M1-M20, NEK (katki 2)
-6. Case Study Design (2 s) - ICNI/IVDL baglami, insan yazimi sekiz SOI 1 belgesinin AI girdisi olarak rolu, 2x2 tasarim, Latin kare atama, araclar, ekilmis hatalar, planlama ve belge kalitesi alt calismalari
-7. Results (3 s) - Surec bazinda efor, kalite, NEK, model vs kod inceleme vergisi, MBD vs AI karsilastirmasi (katki 3), planlama alt calismasi sonuclari, SOI 1 belge kalitesinin AI ciktisina etkisi (katki 4)
+6. Case Study Design (2 s) - ICNI/IVDL baglami, insan yazimi sekiz SOI 1 belgesinin AI girdisi olarak rolu, 2x2 tasarim, Latin kare atama, araclar, ekilmis hatalar, planlama alt calismasi
+7. Results (3 s) - Surec bazinda efor, kalite, NEK, model vs kod inceleme vergisi, MBD vs AI karsilastirmasi (katki 3), planlama alt calismasi sonuclari
 8. Discussion (1.5 s) - Planlama verisinin AI icin on kosul olmasi, plan dokumanlarina etkiler, bagimsizlik, AI'in MBD'ye giris engeline etkisi, genellenebilirlik
 9. Threats to Validity (0.5 s)
 10. Conclusion and Future Work (0.5 s) - Legacy kodun AI destegiyle MBD'ye cevrilmesi (Bolum 8.5)
@@ -514,13 +472,13 @@ Not: ICNS AI politikasi geregi, bu taslak AI destegiyle hazirlandigi icin ekip t
 
 Life cycle processes are necessary to ensure that airborne software is developed and verified with sufficient assurance. Airborne software must satisfy the objectives of DO-178C according to its software level. A practical outcome of these objectives is increased project hours, especially in the code review and verification stages. Model-based development with a qualified code generator reduces this cost, since the source code review is credited through tool qualification. Generative Artificial Intelligence (AI) tools are also used in software development. However, their outputs cannot be accepted as certification evidence without human verification. Consequently, the time saved by AI generation is partly spent again on verification.
 
-This study tests whether generative AI assistance reduces the net project effort in a DO-178C process, and whether this effect differs between hand-coded and model-based development. The case study is the Intra Vehicle Data Link (IVDL) sub-project of an Integrated Communication, Navigation and Identification (ICNI) program. IVDL provides a low probability of intercept data link between friendly aircraft over Active Electronically Scanned Array (AESA) radars. The Stage of Involvement 1 (SOI 1) documents of IVDL are already designed and written by engineers. These are the Plan for Software Aspects of Certification (PSAC), the Software Development Plan (SDP), the Software Verification Plan (SVP), the Software Configuration Management Plan (SCMP), the Software Quality Assurance Plan (SQAP), and the Software Requirements, Design and Code Standards (SRStd, SDStd, SCStd). In this study, these human-authored documents are used as the input data of AI for the remaining life cycle processes. Additionally, the same documents are drafted by AI from the system inputs, and the review effort of these drafts is measured separately. Then, the effect of SOI 1 document quality on AI outputs is examined. For this purpose, the AI roles are repeated on a sample of requirements with three inputs: no SOI 1 documents, unreviewed AI drafts and the approved human-authored documents.
+This study tests whether generative AI assistance reduces the net project effort in a DO-178C process, and whether this effect differs between hand-coded and model-based development. The case study is the Intra Vehicle Data Link (IVDL) sub-project of an Integrated Communication, Navigation and Identification (ICNI) program. IVDL provides a low probability of intercept data link between friendly aircraft over Active Electronically Scanned Array (AESA) radars. The Stage of Involvement 1 (SOI 1) documents of IVDL are already designed and written by engineers. These are the Plan for Software Aspects of Certification (PSAC), the Software Development Plan (SDP), the Software Verification Plan (SVP), the Software Configuration Management Plan (SCMP), the Software Quality Assurance Plan (SQAP), and the Software Requirements, Design and Code Standards (SRStd, SDStd, SCStd). In this study, these human-authored documents are used as the input data of AI for the remaining life cycle processes. Additionally, the same documents are drafted by AI from the system inputs, and the review effort of these drafts is measured separately.
 
 During the experiments, the 50 high-level requirements of IVDL are divided into two component groups of 25 requirements each. Each group is developed in a 2x2 design: hand-coded C or model-based development in SCADE Suite with its qualified code generator, each with and without AI assistance. Four engineers are assigned in a Latin square crossover. So, every engineer works both with and without AI and in both development paths. AI is utilized in five roles: requirement authoring and review, code or model generation, requirements-based test generation, review assistance and trace link recommendation. In the model-based path, the AI-generated SCADE model is verified at model level according to DO-331, while the source code review is credited through the qualification of the code generator. Thus, the verification tax is moved from the code to the model. An independent reviewer evaluates all outputs against a hidden set of seeded faults.
 
 Effort per life cycle process, review iterations, seeded fault detection rate, structural coverage, mutation score and trace link precision and recall are used as metrics. Acceptance rate, hallucination rate and run-to-run reproducibility are used as AI-specific metrics. Then, the Net Effort Gain (NEG) metric subtracts the human verification effort, which is called verification tax, from the effort saved by AI generation. Additionally, each AI role is classified according to the DO-330 tool qualification criteria.
 
-The expected outcome is a process-by-process map of where AI provides a net gain and where the verification tax cancels it. The study also shows whether reviewing an AI-generated model is less costly than reviewing AI-generated code, and how far AI-assisted hand coding approaches model-based development in review effort. It is also expected to show how the quality of the SOI 1 documents affects the AI outputs and the verification tax. Furthermore, the results are expected to indicate whether AI lowers the entry barrier of model-based development for safety-critical software. As a result, the framework is expected to guide applicants and certification authorities in planning AI use in DO-178C projects.
+The expected outcome is a process-by-process map of where AI provides a net gain and where the verification tax cancels it. The study also shows whether reviewing an AI-generated model is less costly than reviewing AI-generated code, and how far AI-assisted hand coding approaches model-based development in review effort. Furthermore, the results are expected to indicate whether AI lowers the entry barrier of model-based development for safety-critical software. As a result, the framework is expected to guide applicants and certification authorities in planning AI use in DO-178C projects.
 
 Track: Safety Assurance, Verification, and Validation of Autonomous Systems Using AI/ML (yedek: Special Topics)
 
@@ -536,8 +494,7 @@ Track: Safety Assurance, Verification, and Validation of Autonomous Systems Usin
 6. Abstract'taki IVDL tanimi (LPI veri baglantisi, AESA radar, dost ucaklar) icin kurumdan kamuya acik metin onayi alin.
 7. KCG yeterlilik kitinden kredilendirilen Tablo A-5 hedeflerinin listesini cikarin (Bolum 7.2).
 8. Planlama alt calismasi icin mevcut sekiz SOI 1 belgesinin (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) yazim eforu kurum kayitlarinda var mi kontrol edin (Bolum 5.2.1).
-9. Belge kalitesi alt calismasi icin 20 HLR'lik ornegi ve DO-178C Bolum 11 tabanli belge kalite checklist'ini (M21) hazirlayin (Bolum 5.2.2).
-10. Oxford Abstracts hesabini acin (kullanici adi: sunucunun soyadi), track secin, gonderin.
+9. Oxford Abstracts hesabini acin (kullanici adi: sunucunun soyadi), track secin, gonderin.
 
 ---
 
