@@ -64,7 +64,7 @@ Dikkat: Bu track agirlikla "sistemin icindeki AI'nin guvencesi"ni kastediyor. Bi
 | Z5 | AI sertifikasyon statusu belirsiz | Hakem "bu ciktiyi otorite kabul eder mi?" diye sorar | Her AI rolunu DO-330 acisindan siniflandirin (Bolum 7); bu tablo kendi basina katki |
 | Z6 | LLM tekrarlanabilirligi | Ayni prompt farkli cikti; sonuc tekrarlanamaz | Sabit model surumu, temperature 0, her prompt/cikti konfigurasyon altinda; N=3 tekrar ile varyans olcun |
 | Z7 | Deneyi yapanlarin yanliligi | Yazarlar AI'nin basarili cikmasini isteyebilir | Onceden tanimli metrikler, ekilmis hata (seeded defect) seti, bagimsiz gozden gecirici |
-| Z8 | AI'nin SCADE modeli uretme yetenegi zayif olabilir | MBD+AI kolu bos cikabilir | Bu da bir bulgudur; ayrica AI'yi MBD'de gereksinim, test ve inceleme rolunde kullanin |
+| Z8 | AI'nin SCADE modeli uretme yetenegi zayif olabilir; SCADE'in resmi AI entegrasyonu yok | MBD+AI kolu bos cikabilir | Python API uzerinden Claude Code koprusu (Bolum 5.3); pilotta model uretim basarisi olculur. Zayif cikarsa bu da bir bulgudur; AI MBD'de gereksinim, test ve inceleme rolunde kullanilmaya devam eder |
 
 ### 2.3 "Model-based olmadan da olcmek" fikri hakkinda
 
@@ -170,15 +170,20 @@ DAL: IVDL bileseninin gercek DAL'i esas alinir. Takvim izin verirse en az bir bi
 
 | Rol | Birincil oneri | Alternatif |
 |---|---|---|
-| Model-based gelistirme | **Ansys SCADE Suite + KCG** (DO-330 TQL-1 nitelikli kod ureteci; akademik lisans programi var, kontrol edin) | MATLAB Simulink + Embedded Coder + DO Qualification Kit |
-| Acik kaynak prototip (sertifikasyon kredisi yok) | Lustre / Heptagon + Kind 2 (model kontrolu) | - |
+| Model-based gelistirme | **Ansys SCADE Suite + KCG** (DO-330 TQL-1 nitelikli kod ureteci; kurumda lisans mevcut) | - |
+| AI - SCADE koprusu (D kolu) | **Claude Code + SCADE Suite Python API** (`ansys-scade-apitools`, `create` modulu). SCADE'in resmi Claude/MCP entegrasyonu yok; Claude modeli Python betikleriyle olusturur/gunceller, ince bir MCP sarmalayici veya skill ile standart islemler (operator olustur, baglanti kur, model kontrolu, KCG calistir) sabitlenir | AI'nin SCADE textual/XML ciktisini dogrudan uretmesi (daha kirilgan) |
 | Statik analiz / kodlama standardi | Mevcut MISRA araciniz (ornek: Polyspace, PC-lint, Cppcheck MISRA addon) | - |
 | Yapisal kapsam | Mevcut kapsam araciniz (ornek: VectorCAST, LDRA, gcov/gcovr DAL C icin) | - |
 | Test etkinligi | Mutasyon testi (ornek: Mull, mutate_cpp) | - |
 | Gereksinim/izlenebilirlik | Mevcut aracınız veya CSV tabanli izlenebilirlik matrisi | - |
 | AI | Tek bir LLM, sabit surum, API ile, temperature 0, tum prompt ve ciktilar loglanir | Ikinci bir model ile kucuk karsilastirma (opsiyonel) |
 
-Not: SCADE lisansi yoksa "MBD kolu" icin Simulink + Qualification Kit kullanilabilir; bu durumda kod inceleme kredisinin kapsamini (hangi Tablo A-5 hedefleri) acikca yazin.
+Sertifikasyon zinciri (D kolu): AI modeli API uzerinden kurar, model insan yazimi bir model gibi DO-331'e gore tam dogrulanir (model incelemesi, simulasyon, model kapsami), kod KCG ile uretilir ve kaynak kod inceleme kredisi KCG'nin TQL-1 niteliginden gelir. AI'nin kendisi niteliklendirilmez; model dogrulama eforu D kolunun dogrulama vergisidir (M17).
+
+Kopru gelistirme notlari:
+- Kopru, tum kollarda ayni surumle kullanilmak uzere deney oncesi dondurulur ve konfigurasyon kalemi olarak kaydedilir.
+- Kopru gelistirme eforu deney eforuna katilmaz, ayri raporlanir (tek seferlik yatirim).
+- `ansys-scade-apitools` surumu ve kurumdaki SCADE Suite surumu ile uyumu hazirlik haftasinda dogrulanmalidir.
 
 ### 5.4 AI rolleri (her kolda ayni sekilde tanimli)
 
@@ -320,7 +325,7 @@ Sonuc: Bugunku cercevede AI'nin kazanci, ancak **dogrulama vergisi uretim kazanc
 | Asama | Tarih | Cikti |
 |---|---|---|
 | Abstract | 6-15 Aralik 2026 | 250-750 kelimelik abstract, Oxford Abstracts'a gonderim |
-| Hazirlik | 16 Aralik - 5 Ocak | IVDL'den F1/F2 secimi, sistem gereksinimleri, ekilmis hata seti, metrik formlari, AI prompt sablonlari, arac kurulumlari, deneyim anketi |
+| Hazirlik | 16 Aralik - 5 Ocak | IVDL'den F1/F2 secimi, sistem gereksinimleri, ekilmis hata seti, metrik formlari, AI prompt sablonlari, arac kurulumlari, Claude Code - SCADE Python API koprusu, deneyim anketi |
 | Pilot | 2-6 Ocak | Kucuk bir alt fonksiyonla tum kollarin denemesi, HLR/gun hizinin olculmesi, F1/F2 boyutunun kesinlesmesi |
 | Deney periyot 1 | 7-24 Ocak | 4 muhendis, F1, 4 kol paralel |
 | Deney periyot 2 | 25 Ocak - 11 Subat | 4 muhendis, F2, kollar capraz |
@@ -336,7 +341,7 @@ Deney penceresi yaklasik 5.5 hafta (iki periyot x 2.5 hafta); bunun icin pilot y
 ### 8.2 Kaynak
 
 - Insan: 4 gelistirici muhendis + 1 bagimsiz inceleyici + 1 metrik/analiz sorumlusu (toplam 6, Bolum 5.1.1).
-- Lisans: SCADE veya Simulink + qualification kit, statik analiz, kapsam araci.
+- Lisans: SCADE Suite + KCG (mevcut), statik analiz, kapsam araci.
 - AI: API erisimi, loglama altyapisi.
 - Kurumsal: ICNI/IVDL dokumanlari ve bilesenlerinin kullanimi icin kurumsal izin mevcut. Paper'da hangi ayrintilarin (gereksinim metinleri, kod parcalari) yer alabilecegi yazim asamasinda kurumla tekrar teyit edilmeli.
 
@@ -347,7 +352,7 @@ Deney penceresi yaklasik 5.5 hafta (iki periyot x 2.5 hafta); bunun icin pilot y
 | Buyutulmus bilesenler periyoda sigmaz | Orta-Yuksek | Yuksek | Boyutu pilottaki hiza gore ayarla; her bilesen grubunu oncelik sirali fonksiyonlara bol, yetismeyen fonksiyonu tum kollarda birlikte kes |
 | Deney Subat sonuna yetismez | Orta | Yuksek | MC/DC uzantisi opsiyonel; F1/F2 icinde oncelik sirali fonksiyonlarla kesme plani |
 | Paper'da IVDL teknik ayrintisi (LPI/LPD dalga formu, AESA arayuzu) | Orta | Yuksek | Paper'da IVDL'i sistem duzeyinde tanimla; yazilim sonuclarini metrik duzeyinde ver, dalga formu/protokol ayrintisina girme |
-| Lisans/arac erisimi gecikir | Orta | Yuksek | Simulink veya Lustre/Kind 2 yedek plan |
+| SCADE Python API koprusu zamaninda hazir olmaz | Orta | Yuksek | Hazirlik doneminde ilk is olarak kurulur; yetismezse D kolunda AI, model uretimi disindaki rollerde (R2, R4, R5, R6) kullanilir |
 | Paper'da IVDL ayrintilarinin paylasimi sinirli kalir | Orta | Orta | Sonuclari metrik duzeyinde raporla; gereksinim/kod orneklerini anonimlestir |
 | 4 muhendisin hepsi C ve MBD'de yetkin degil | Orta | Yuksek | Hazirlik doneminde kisa SCADE/C uyum calismasi; deneyim anketini raporla |
 | Ornek kucuk, hakem genelleme sorar | Yuksek | Orta | "Exploratory case study" olarak konumla, gecerlilik tehditleri bolumu yaz |
@@ -393,7 +398,7 @@ Life cycle processes are necessary to ensure that airborne software is developed
 
 This study tests whether generative AI assistance reduces the net project effort in a DO-178C process, and whether this effect differs between hand-coded and model-based development. The case study is the Intra Vehicle Data Link (IVDL) sub-project of an Integrated Communication, Navigation and Identification (ICNI) program. IVDL provides a low probability of intercept data link between friendly aircraft over Active Electronically Scanned Array (AESA) radars. The plans and standards required for Stage of Involvement 1 (SOI 1) are already prepared for IVDL.
 
-During the experiments, the 50 high-level requirements of IVDL are divided into two component groups of 25 requirements each. Each group is developed in a 2x2 design: hand-coded C or model-based development with a SCADE-class qualified code generator, each with and without AI assistance. Four engineers are assigned in a Latin square crossover. So, every engineer works both with and without AI and in both development paths. AI is utilized in six roles: plan drafting, requirement authoring and review, code or model generation, requirements-based test generation, review assistance and trace link recommendation. An independent reviewer evaluates all outputs against a hidden set of seeded faults.
+During the experiments, the 50 high-level requirements of IVDL are divided into two component groups of 25 requirements each. Each group is developed in a 2x2 design: hand-coded C or model-based development in SCADE Suite with its qualified code generator, each with and without AI assistance. Four engineers are assigned in a Latin square crossover. So, every engineer works both with and without AI and in both development paths. AI is utilized in six roles: plan drafting, requirement authoring and review, code or model generation, requirements-based test generation, review assistance and trace link recommendation. An independent reviewer evaluates all outputs against a hidden set of seeded faults.
 
 Effort per life cycle process, review iterations, seeded fault detection rate, structural coverage, mutation score and trace link precision and recall are used as metrics. Acceptance rate, hallucination rate and run-to-run reproducibility are used as AI-specific metrics. Then, the Net Effort Gain (NEG) metric subtracts the human verification effort, which is called verification tax, from the effort saved by AI generation. Additionally, each AI role is classified according to the DO-330 tool qualification criteria.
 
@@ -406,7 +411,7 @@ Track: Safety Assurance, Verification, and Validation of Autonomous Systems Usin
 ## 11. Abstract'a kadar yapilacaklar (6-15 Aralik)
 
 1. IVDL'in 50 HLR'sini F1/F2 olarak 25 + 25 bolun (Bolum 5.2 kriterleri).
-2. Arac erisimini dogrulayin (SCADE / Simulink lisansi, statik analiz, kapsam araci).
+2. SCADE Suite surumunu ve `ansys-scade-apitools` uyumunu, statik analiz ve kapsam araci erisimini dogrulayin.
 3. 4 gelistirici + 1 bagimsiz inceleyici + 1 metrik sorumlusunu isimlendirin; Latin kare atamasini yapin (Bolum 5.1.1).
 4. IEEE Xplore ve arXiv'de son bir yenilik taramasi yapin.
 5. Abstract'i ekip diliyle yeniden yazin, AI kullanim beyanini ekleyin, 750 kelime sinirini kontrol edin.
