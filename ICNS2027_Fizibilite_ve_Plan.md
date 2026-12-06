@@ -92,6 +92,7 @@ Daha guclu cerceve: **"AI, MBD'ye gecisin onundeki engeli dusuruyor mu?"** MBD'n
 
 - DO-178C ve ekleri: DO-330 (arac yeterliligi), DO-331 (model-based), DO-332 (OO), DO-333 (formal).
 - EASA AI Roadmap 2.0 ve AI Concept Paper (Level 1/2); FAA Roadmap for AI Safety Assurance (2024). Ikisi de agirlikla uygulama (ucak icindeki ML) odakli.
+- Ayrintili tarama ve katki analizi: [Literatur_Taramasi.md](Literatur_Taramasi.md).
 - LLM + DO-178C ile dogrudan ilgili az sayida calisma var. Ornek: Sandia/OSTI raporu, LLM ile uretilen unit testleri DO-178C kapsam hedeflerine gore degerlendiriyor ve kucuk/orta modellerin Level C icin yetersiz kaldigini buluyor. Georgia Tech tezinde LLM kodunun kodlama standartlarina uyumu inceleniyor.
 - LLM oncesi otomatik test uretimi (ornek: Sun ve ark., gereksinim tabanli avionik test uretimi) karsilastirma zemini sagliyor.
 - Sektorde yaygin uygulama: AI araclarini "advisory" tutup DO-330'dan kacinmak.
@@ -470,7 +471,7 @@ Not: ICNS AI politikasi geregi, bu taslak AI destegiyle hazirlandigi icin ekip t
 
 **Title (oneri):** Generative AI in the DO-178C Software Life Cycle: Measuring the Net Assurance Benefit in Model-Based and Hand-Coded Development
 
-Life cycle processes are necessary to ensure that airborne software is developed and verified with sufficient assurance. Airborne software must satisfy the objectives of DO-178C according to its software level. A practical outcome of these objectives is increased project hours, especially in the code review and verification stages. Model-based development with a qualified code generator reduces this cost, since the source code review is credited through tool qualification. Generative Artificial Intelligence (AI) tools are also used in software development. However, their outputs cannot be accepted as certification evidence without human verification. Consequently, the time saved by AI generation is partly spent again on verification.
+Life cycle processes are necessary to ensure that airborne software is developed and verified with sufficient assurance. Airborne software must satisfy the objectives of DO-178C according to its software level. A practical outcome of these objectives is increased project hours, especially in the code review and verification stages. Model-based development with a qualified code generator reduces this cost, since the source code review is credited through tool qualification. Generative Artificial Intelligence (AI) tools are also used in software development. However, their outputs cannot be accepted as certification evidence without human verification. Consequently, the time saved by AI generation is partly spent again on verification. However, no controlled study is found that measures the net effect of AI, including the verification effort, across the DO-178C life cycle in both model-based and hand-coded development.
 
 This study tests whether generative AI assistance reduces the net project effort in a DO-178C process, and whether this effect differs between hand-coded and model-based development. The case study is the Intra Vehicle Data Link (IVDL) sub-project of an Integrated Communication, Navigation and Identification (ICNI) program. IVDL provides a low probability of intercept data link between friendly aircraft over Active Electronically Scanned Array (AESA) radars. The Stage of Involvement 1 (SOI 1) documents of IVDL are already designed and written by engineers. These are the Plan for Software Aspects of Certification (PSAC), the Software Development Plan (SDP), the Software Verification Plan (SVP), the Software Configuration Management Plan (SCMP), the Software Quality Assurance Plan (SQAP), and the Software Requirements, Design and Code Standards (SRStd, SDStd, SCStd). In this study, these human-authored documents are used as the input data of AI for the remaining life cycle processes. Additionally, the same documents are drafted by AI from the system inputs, and the review effort of these drafts is measured separately.
 
@@ -489,7 +490,7 @@ Track: Safety Assurance, Verification, and Validation of Autonomous Systems Usin
 1. IVDL'in 50 HLR'sini F1/F2 olarak 25 + 25 bolun (Bolum 5.2 kriterleri).
 2. SCADE Suite surumunu ve `ansys-scade-apitools` uyumunu, statik analiz ve kapsam araci erisimini dogrulayin.
 3. 4 gelistirici + 1 bagimsiz inceleyici + 1 metrik sorumlusunu isimlendirin; Latin kare atamasini yapin (Bolum 5.1.1).
-4. IEEE Xplore ve arXiv'de son bir yenilik taramasi yapin.
+4. IEEE Xplore'da (DASC 2024-2026, ICNS 2025-2026) son bir yenilik taramasi yapin; web taramasi sonuclari [Literatur_Taramasi.md](Literatur_Taramasi.md) dosyasinda.
 5. Abstract'i ekip diliyle yeniden yazin, AI kullanim beyanini ekleyin, 750 kelime sinirini kontrol edin.
 6. Abstract'taki IVDL tanimi (LPI veri baglantisi, AESA radar, dost ucaklar) icin kurumdan kamuya acik metin onayi alin.
 7. KCG yeterlilik kitinden kredilendirilen Tablo A-5 hedeflerinin listesini cikarin (Bolum 7.2).
