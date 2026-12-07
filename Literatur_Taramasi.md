@@ -35,7 +35,7 @@ Bu calismanin aynisi bulunamadi. Gercek bir DO-178C projesinde AI'li ve AI'siz k
 3. **Rol bazli sertifikasyon haritasi:** AI rollerinin Tablo A hedeflerine ve DO-330 kriterlerine veriyle desteklenmis eslemesi.
 4. **AI ile SOI 1 belgesi yazimi:** PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd'nin AI'a yazdirilip inceleme maliyetinin olculdugu bir calisma bulunamadi.
 5. **SOI 1'in AI icin yapilandirilmis girdi olarak kullanilmasi:** "Planlama verisi, AI'in denetlenebilir calismasinin on kosuludur" cercevesi.
-6. **Endustriyel CNS vakasi:** ADL (anonimlestirilmis, askeri ucak CNI sistemi icindeki veri baglantisi yazilimi) gercek bir proje; calismalarin cogu benchmark veya acik kaynak kullaniyor.
+6. **Endustriyel CNS vakasi:** ADL (anonimlestirilmis, ucak haberlesme sistemi icindeki veri baglantisi yazilimi) gercek bir proje; calismalarin cogu benchmark veya acik kaynak kullaniyor.
 7. **Olcum altyapisinin sertifikasyon kanitina donusmesi:** Prompt ve cikti kayitlarinin SCMP'de konfigurasyon kalemi olmasi.
 
 ## 4. Related Work omurgasi (oneri)
