@@ -13,7 +13,7 @@ Hazirlanma tarihi: 2026-12-06
 
 **Vaka calismasi kaynagi: ICNI projesinin IVDL (Intra Vehicle Data Link) alt projesi.** IVDL, ayni taraftaki ucaklarin AESA radarlari uzerinden, dusuk tespit/yakalanma olasilikli (LPI/LPD) bir veri baglantisiyla haberlesmesini saglayan bir sistemdir. Calismada kullanilacak SOI 1 plan seti, standartlar ve yazilim bilesenleri IVDL alt projesinden alinacaktir. Bu kullanim icin kurumsal izin mevcuttur. **Kapsam yalnizca DO-178C'dir;** DO-278A, destekleyici belgeler hazir olmadigi icin bu calismanin disindadir.
 
-**Adlandirma kurali (yayin):** ICNI ve IVDL adlarinin yayinda kullanilmasina kurumsal izin cikmamistir. Deney ve SOI 1 dosyalari kurum icinde IVDL uzerinde yurutulur; ancak abstract, paper, sunum ve dergi makalesinde sistem **"Airborne Data Link (ADL)"** olarak anonimlestirilir ve "aircraft communication system" icinde bir bilesen olarak tanitilir. "Military" ve "CNI" ifadeleri de kullanilmaz. Yayinda su ifadeler **gecmez:** ICNI, IVDL, "Intra Vehicle Data Link", LPI/LPD, AESA radar, ayni taraf/dost ucaklar, "military"/askeri, CNI ve dalga formu/protokol ayrintisi. Yayinda gizlilik nedeniyle anonimlestirme yapildigi acikca belirtilir. Bu plandaki IVDL ifadeleri yalnizca kurum ici kullanim icindir; depo gizli tutulmalidir.
+**Adlandirma kurali (yayin):** ICNI ve IVDL adlarinin yayinda kullanilmasina kurumsal izin cikmamistir. Deney ve SOI 1 dosyalari kurum icinde IVDL uzerinde yurutulur; ancak abstract, paper, sunum ve dergi makalesinde sistem **"Data Link Software (DLS)"** olarak anonimlestirilir ve "aircraft communication system" icinde bir bilesen olarak tanitilir. "Military" ve "CNI" ifadeleri de kullanilmaz. Yayinda su ifadeler **gecmez:** ICNI, IVDL, "Intra Vehicle Data Link", LPI/LPD, AESA radar, ayni taraf/dost ucaklar, "military"/askeri, CNI ve dalga formu/protokol ayrintisi. Yayinda gizlilik nedeniyle anonimlestirme yapildigi acikca belirtilir. Bu plandaki IVDL ifadeleri yalnizca kurum ici kullanim icindir; depo gizli tutulmalidir.
 
 **SOI 1 belgelerinin rolu: AI'in girdi verisi.** Butun sureci AI'a yaptirabilmek icin AI'i besleyecek yapilandirilmis veri gerekir. Bu veri, DO-178C SOI 1 icin **muhendisler tarafindan tasarlanip yazilmis** sekiz belgeyle saglanir:
 
@@ -53,7 +53,7 @@ Cagrida "software" veya "DO-178C" gecmiyor. En yakin track:
 
 Dikkat: Bu track agirlikla "sistemin icindeki AI'nin guvencesi"ni kastediyor. Bizim konu "AI'yi gelistirme surecinde arac olarak kullanmak". Abstract'ta bu farki acikca yazip ICNS'e baglamak gerekiyor:
 
-- Vaka calismasi yayinda **Airborne Data Link (ADL)** olarak anonimlestirilir: bir ucak haberlesme sistemi (aircraft communication system) icindeki bir veri baglantisi yazilimi. Veri baglantisi dogrudan CNS'teki "Communication" alanina girdigi icin konferansin odagiyla ortusuyor. Bu, track uyumu icin en guclu argumanimiz; abstract'ta vurgulanmali.
+- Vaka calismasi yayinda **Data Link Software (DLS)** olarak anonimlestirilir: bir ucak haberlesme sistemi (aircraft communication system) icindeki bir veri baglantisi yazilimi. Veri baglantisi dogrudan CNS'teki "Communication" alanina girdigi icin konferansin odagiyla ortusuyor. Bu, track uyumu icin en guclu argumanimiz; abstract'ta vurgulanmali.
 ---
 
 ## 2. Fikrin mantiksal analizi
@@ -169,14 +169,14 @@ Kaynak az ise geri cekilme secenekleri (olcum gucu azalarak):
 | 2 + 1 | Her muhendis 4 kolun 2'sini, 2 periyotta; kollar tek gozlemli | Kisi etkisi kismen dengelenir, kol basina 1 gozlem |
 | 4 + 0 | Inceleme ve metrik rolu gelistiricilere dagitilir | Bagimsizlik ve korluk kaybolur; hakem itirazi yuksek |
 
-### 5.2 Vaka calismasi: ADL (kurum ici kaynak: IVDL)
+### 5.2 Vaka calismasi: DLS (kurum ici kaynak: IVDL)
 
-Vaka calismasi **ICNI projesinin IVDL alt projesinden** secilen iki yazilim bileseni (F1, F2) uzerinde yurutulur. Insan yazimi SOI 1 baseline'i (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) IVDL'den alinir; kurumsal kullanim izni mevcuttur. Yayinda sistem ADL olarak anilir (Bolum 0, adlandirma kurali).
+Vaka calismasi **ICNI projesinin IVDL alt projesinden** secilen iki yazilim bileseni (F1, F2) uzerinde yurutulur. Insan yazimi SOI 1 baseline'i (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) IVDL'den alinir; kurumsal kullanim izni mevcuttur. Yayinda sistem DLS olarak anilir (Bolum 0, adlandirma kurali).
 
 Bilesen secim kriterleri:
 
 - Iki bilesen benzer buyuklukte ve karmasiklikta olmali (HLR sayisi, karar noktasi sayisi yakin).
-- IVDL'in **50 HLR'si** iki bilesen grubuna bolunur: **F1 = 25 HLR, F2 = 25 HLR**. Boylece deney bir ornek parca degil, IVDL alt sisteminin tamami uzerinde yurutulur. Bu, paper'daki en guclu iddiadir ("tum bir alt sistem, dort kol, iki tekrar"); yayinda "ADL'nin 50 HLR'si" olarak ifade edilir.
+- IVDL'in **50 HLR'si** iki bilesen grubuna bolunur: **F1 = 25 HLR, F2 = 25 HLR**. Boylece deney bir ornek parca degil, IVDL alt sisteminin tamami uzerinde yurutulur. Bu, paper'daki en guclu iddiadir ("tum bir alt sistem, dort kol, iki tekrar"); yayinda "DLS'nin 50 HLR'si" olarak ifade edilir.
 - Bolmenin nedeni: Ayni muhendis ayni gereksinimleri iki kez gelistiremez (ikinci seferde cozumu bildigi icin hizlanir). Iki ayri grup sayesinde her muhendis iki farkli kolu iki farkli parcada yurutur; boylece AI etkisi kisi etkisinden ayrilir (Bolum 5.1.1).
 - Bolme kriteri: iki grubun karar noktasi sayisi, durum makinesi icerigi ve beklenen LLR sayisi yakin olmali. Fonksiyonel olarak bagli HLR'ler ayni grupta kalmali.
 - 25 HLR, bir periyoda (yaklasik 2.5 hafta) sigma sinirina yakindir. Pilot haftasinda kisi basi HLR/gun hizi olculur; yetismeme riski varsa her grup oncelik sirali fonksiyonlara bolunur ve son fonksiyon dort kolda birlikte kesilir.
@@ -410,7 +410,7 @@ Kapasite notu: Muhendis basina 25 HLR'nin 13 is gununde gereksinimden kapsama ka
 - Insan: 4 gelistirici muhendis + 1 bagimsiz inceleyici + 1 metrik/analiz sorumlusu (toplam 6, Bolum 5.1.1).
 - Lisans: SCADE Suite + KCG (mevcut), statik analiz, kapsam araci.
 - AI: API erisimi, loglama altyapisi.
-- Kurumsal: ICNI/IVDL dokumanlari ve bilesenlerinin kurum ici kullanimi icin izin mevcut; ICNI ve IVDL adlarinin yayinda kullanimi icin izin yok (yayinda ADL). Paper'da hangi ayrintilarin (gereksinim metinleri, kod parcalari) yer alabilecegi yazim asamasinda kurumla tekrar teyit edilmeli.
+- Kurumsal: ICNI/IVDL dokumanlari ve bilesenlerinin kurum ici kullanimi icin izin mevcut; ICNI ve IVDL adlarinin yayinda kullanimi icin izin yok (yayinda DLS). Paper'da hangi ayrintilarin (gereksinim metinleri, kod parcalari) yer alabilecegi yazim asamasinda kurumla tekrar teyit edilmeli.
 
 ### 8.3 Riskler
 
@@ -418,13 +418,13 @@ Kapasite notu: Muhendis basina 25 HLR'nin 13 is gununde gereksinimden kapsama ka
 |---|---|---|---|
 | Buyutulmus bilesenler periyoda sigmaz | Orta-Yuksek | Yuksek | Boyutu pilottaki hiza gore ayarla; her bilesen grubunu oncelik sirali fonksiyonlara bol, yetismeyen fonksiyonu tum kollarda birlikte kes |
 | Deney Subat sonuna yetismez | Orta | Yuksek | MC/DC uzantisi opsiyonel; F1/F2 icinde oncelik sirali fonksiyonlarla kesme plani |
-| Yayinda sistemin taninmasi (isim veya teknik tanim yoluyla) | Orta | Yuksek | Yalnizca ADL adi ve genel "aircraft communication system" tanimi kullanilir; "military" ve CNI ifadeleri, LPI/LPD, AESA, dalga formu/protokol ayrintisi verilmez; yayin metni gonderimden once kurum onayina sunulur |
+| Yayinda sistemin taninmasi (isim veya teknik tanim yoluyla) | Orta | Yuksek | Yalnizca DLS adi ve genel "aircraft communication system" tanimi kullanilir; "military" ve CNI ifadeleri, LPI/LPD, AESA, dalga formu/protokol ayrintisi verilmez; yayin metni gonderimden once kurum onayina sunulur |
 | SCADE Python API koprusu zamaninda hazir olmaz | Orta | Yuksek | Hazirlik doneminde ilk is olarak kurulur; yetismezse D kolunda AI, model uretimi disindaki rollerde (R2, R4, R5, R6) kullanilir |
-| Paper'da ADL ayrintilarinin paylasimi sinirli kalir | Orta | Orta | Sonuclari metrik duzeyinde raporla; gereksinim/kod orneklerini anonimlestir |
+| Paper'da DLS ayrintilarinin paylasimi sinirli kalir | Orta | Orta | Sonuclari metrik duzeyinde raporla; gereksinim/kod orneklerini anonimlestir |
 | 4 muhendisin hepsi C ve MBD'de yetkin degil | Orta | Yuksek | Hazirlik doneminde kisa SCADE/C uyum calismasi; deneyim anketini raporla |
 | Ornek kucuk, hakem genelleme sorar | Yuksek | Orta | "Exploratory case study" olarak konumla, gecerlilik tehditleri bolumu yaz |
 | AI model surumu deney sirasinda degisir | Orta | Orta | Sabit surum kimligi kullan, surumu raporla |
-| Track uyumsuzlugu | Dusuk-Orta | Orta | ADL'nin haberlesme/veri baglantisi baglami abstract'ta acik |
+| Track uyumsuzlugu | Dusuk-Orta | Orta | DLS'nin haberlesme/veri baglantisi baglami abstract'ta acik |
 
 ### 8.4 Genel degerlendirme
 
@@ -433,7 +433,7 @@ Kapasite notu: Muhendis basina 25 HLR'nin 13 is gununde gereksinimden kapsama ka
 | Mantiksal tutarlilik | Iyi; 2x2 tasarim, sabit SOI 1 girdisi ve dogrulama vergisi ile guclu |
 | Yenilik | Orta-yuksek; kontrollu karsilastirma, model vs kod inceleme vergisi ve DO-330 siniflandirmasi literaturde zayif |
 | Uygulanabilirlik (~10 hafta) | SOI 1 hazir oldugu icin SOI 2-4 kapsaminda uygulanabilir; ana risk 25 HLR'nin 13 is gunune sigmasi (pilotta dogrulanir) |
-| ICNS uyumu | Iyi; ADL (veri baglantisi) vaka calismasi dogrudan CNS'in iletisim alaninda |
+| ICNS uyumu | Iyi; DLS (veri baglantisi) vaka calismasi dogrudan CNS'in iletisim alaninda |
 | Kabul ihtimali | Abstract asamasi icin iyi (konferans AI/ML makalesi ariyor) |
 
 ### 8.5 Ikinci paper: Mevcut kodun AI destegiyle MBD'ye cevrilmesi
@@ -457,7 +457,7 @@ Ikinci calismanin guclu yani: Legacy kod ile KCG'nin urettigi kod arasinda back-
 3. Related Work (1 s)
 4. AI Role Taxonomy and Certification Mapping (2 s) - R1-R6, Tablo A hedefleri, DO-330 siniflandirmasi (katki 1)
 5. Metric Framework (2 s) - M1-M20, NEK (katki 2)
-6. Case Study Design (2 s) - ADL baglami (anonimlestirilmis ucak haberlesme sistemi veri baglantisi bileseni; gizlilik notu), insan yazimi sekiz SOI 1 belgesinin AI girdisi olarak rolu, 2x2 tasarim, Latin kare atama, araclar, ekilmis hatalar, planlama alt calismasi
+6. Case Study Design (2 s) - DLS baglami (anonimlestirilmis ucak haberlesme sistemi veri baglantisi bileseni; gizlilik notu), insan yazimi sekiz SOI 1 belgesinin AI girdisi olarak rolu, 2x2 tasarim, Latin kare atama, araclar, ekilmis hatalar, planlama alt calismasi
 7. Results (3 s) - Surec bazinda efor, kalite, NEK, model vs kod inceleme vergisi, MBD vs AI karsilastirmasi (katki 3), planlama alt calismasi sonuclari
 8. Discussion (1.5 s) - Planlama verisinin AI icin on kosul olmasi, plan dokumanlarina etkiler, bagimsizlik, AI'in MBD'ye giris engeline etkisi, genellenebilirlik
 9. Threats to Validity (0.5 s)
@@ -475,9 +475,9 @@ Not: ICNS AI politikasi geregi, bu taslak AI destegiyle hazirlandigi icin ekip t
 
 Life cycle processes are necessary to ensure that airborne software is developed and verified with sufficient assurance. Airborne software must satisfy the objectives of DO-178C according to its software level. A practical outcome of these objectives is increased project hours, especially in the code review and verification stages. Model-based development with a qualified code generator reduces this cost, since the source code review is credited through tool qualification. Generative Artificial Intelligence (AI) tools are also used in software development. However, their outputs cannot be accepted as certification evidence without human verification. Consequently, the time saved by AI generation is partly spent again on verification. However, no controlled study is found that measures the net effect of AI, including the verification effort, across the DO-178C life cycle in both model-based and hand-coded development.
 
-This study tests whether generative AI assistance reduces the net project effort in a DO-178C process, and whether this effect differs between hand-coded and model-based development. The case study is the software of an Airborne Data Link (ADL) component within an aircraft communication system. Due to institutional confidentiality, the system is anonymized in this paper. The Stage of Involvement 1 (SOI 1) documents of ADL are already designed and written by engineers. These are the Plan for Software Aspects of Certification (PSAC), the Software Development Plan (SDP), the Software Verification Plan (SVP), the Software Configuration Management Plan (SCMP), the Software Quality Assurance Plan (SQAP), and the Software Requirements, Design and Code Standards (SRStd, SDStd, SCStd). In this study, these human-authored documents are used as the input data of AI for the remaining life cycle processes. Additionally, the same documents are drafted by AI from the system inputs, and the review effort of these drafts is measured separately.
+This study tests whether generative AI assistance reduces the net project effort in a DO-178C process, and whether this effect differs between hand-coded and model-based development. The case study is a Data Link Software (DLS) component within an aircraft communication system. Due to institutional confidentiality, the system is anonymized in this paper. The Stage of Involvement 1 (SOI 1) documents of DLS are already designed and written by engineers. These are the Plan for Software Aspects of Certification (PSAC), the Software Development Plan (SDP), the Software Verification Plan (SVP), the Software Configuration Management Plan (SCMP), the Software Quality Assurance Plan (SQAP), and the Software Requirements, Design and Code Standards (SRStd, SDStd, SCStd). In this study, these human-authored documents are used as the input data of AI for the remaining life cycle processes. Additionally, the same documents are drafted by AI from the system inputs, and the review effort of these drafts is measured separately.
 
-During the experiments, the 50 high-level requirements of ADL are divided into two component groups of 25 requirements each. Each group is developed in a 2x2 design: hand-coded C or model-based development in SCADE Suite with its qualified code generator, each with and without AI assistance. Four engineers are assigned in a Latin square crossover. So, every engineer works both with and without AI and in both development paths. AI is utilized in five roles: requirement authoring and review, code or model generation, requirements-based test generation, review assistance and trace link recommendation. In the model-based path, the AI-generated SCADE model is verified at model level according to DO-331, while the source code review is credited through the qualification of the code generator. Thus, the verification tax is moved from the code to the model. An independent reviewer evaluates all outputs against a hidden set of seeded faults.
+During the experiments, the 50 high-level requirements of DLS are divided into two component groups of 25 requirements each. Each group is developed in a 2x2 design: hand-coded C or model-based development in SCADE Suite with its qualified code generator, each with and without AI assistance. Four engineers are assigned in a Latin square crossover. So, every engineer works both with and without AI and in both development paths. AI is utilized in five roles: requirement authoring and review, code or model generation, requirements-based test generation, review assistance and trace link recommendation. In the model-based path, the AI-generated SCADE model is verified at model level according to DO-331, while the source code review is credited through the qualification of the code generator. Thus, the verification tax is moved from the code to the model. An independent reviewer evaluates all outputs against a hidden set of seeded faults.
 
 Effort per life cycle process, review iterations, seeded fault detection rate, structural coverage, mutation score and trace link precision and recall are used as metrics. Acceptance rate, hallucination rate and run-to-run reproducibility are used as AI-specific metrics. Then, the Net Effort Gain (NEG) metric subtracts the human verification effort, which is called verification tax, from the effort saved by AI generation. Additionally, each AI role is classified according to the DO-330 tool qualification criteria.
 
@@ -494,7 +494,7 @@ Track: Safety Assurance, Verification, and Validation of Autonomous Systems Usin
 3. 4 gelistirici + 1 bagimsiz inceleyici + 1 metrik sorumlusunu isimlendirin; Latin kare atamasini yapin (Bolum 5.1.1).
 4. IEEE Xplore'da (DASC 2024-2026, ICNS 2025-2026) son bir yenilik taramasi yapin; web taramasi sonuclari [Literatur_Taramasi.md](Literatur_Taramasi.md) dosyasinda.
 5. Abstract'i ekip diliyle yeniden yazin, AI kullanim beyanini ekleyin, 750 kelime sinirini kontrol edin.
-6. Abstract'in son halini (ADL adi, "aircraft communication system" tanimi, 50 HLR, DAL bilgisi) kurum onayina sunun; ICNI/IVDL adi, "military", CNI ve LPI/AESA tanimi gecmedigini kontrol edin.
+6. Abstract'in son halini (DLS adi, "aircraft communication system" tanimi, 50 HLR, DAL bilgisi) kurum onayina sunun; ICNI/IVDL adi, "military", CNI ve LPI/AESA tanimi gecmedigini kontrol edin.
 7. KCG yeterlilik kitinden kredilendirilen Tablo A-5 hedeflerinin listesini cikarin (Bolum 7.2).
 8. Planlama alt calismasi icin mevcut sekiz SOI 1 belgesinin (PSAC, SDP, SVP, SCMP, SQAP, SRStd, SDStd, SCStd) yazim eforu kurum kayitlarinda var mi kontrol edin (Bolum 5.2.1).
 9. Oxford Abstracts hesabini acin (kullanici adi: sunucunun soyadi), track secin, gonderin.
